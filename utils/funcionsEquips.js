@@ -29,7 +29,6 @@ export const getNomEquip = (unEquipObj)=>{
 }
 //obtinc la fitxa de l'equip
 export const getFitxaEquip = (unEquipObj)=>{
-    console.log("hola");
     return (
         {   nom: getNomEquip(unEquipObj),
             imatgeEscut: getUrlImatgeEscut(unEquipObj),

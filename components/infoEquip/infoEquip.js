@@ -9,21 +9,22 @@ const InfoEquip = ({ nom }) => {
 
   return (
     <View style={styles.container}>
-      <View>
+      <View style={{flex:2}}>
         <Image
           style={styles.escutEquip}
-          resizeMode="cover"
+          resizeMode="contain"
           source={{
             uri: fitxaEquip.imatgeEscut,
           }}
         />
-        <View>
+      </View>
+      <View style={{alignItems: "center",justifyContent: "center", flex: 1, margin:5}}>
           <Text  style={styles.nomEquip}>{fitxaEquip.nom}</Text>
-          <Text style={{ color: "#646953" }}>
+          <Text style={styles.anyFundacio}>
             {fitxaEquip.anyFundacio}
           </Text>
-        </View>
       </View>
+
     </View>
   );
 };
@@ -34,7 +35,7 @@ const styles = StyleSheet.create({
     margin: 5,
     backgroundColor: "#d8fb59ff",
     alignItems: "center",
-    justifyContent: "center",
+    alignContent:"center",
     borderColor: "black",
     borderWidth: 1,
     borderRadius: 5,
@@ -44,16 +45,14 @@ const styles = StyleSheet.create({
     aspectRatio: 1,
   },
   nomEquip: {
-    flex: 0.3,
     textAlign: "center",
     fontWeight: "bold",
     fontSize: 18,
   },
   anyFundacio: {
-    flex: 0.3,
     textAlign: "center",
-    fontWeight: "bold",
     fontSize: 18,
+    color: "#646953",
   },
 });
 export default InfoEquip;

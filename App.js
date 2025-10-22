@@ -19,7 +19,7 @@ const App = () => {
       <Text style={styles.titol}>Llistat de partits:</Text>
       <StatusBar style="auto" />
       <View style={{flex:0.25}}>
-        <InfoEquip nom="Valencia C.F." />
+        <InfoEquip nom="Valencia" />
       </View>
     </View>
   );

@@ -8,7 +8,7 @@ export const getObjEquip = (nomEquip)=> {
     return trobat[0]; //tornem el 1r element de l'array trobat
 }
 
-//a partir d'un obj amb les dades d'un equip, obtinc la imatge (strLogo")
+//a partir d'un obj amb les dades d'un equip, obtinc la urlde la imatge (strBadge")
 export const getUrlImatgeEscut = (unEquipObj)=>{
     return (unEquipObj.strBadge);
 }

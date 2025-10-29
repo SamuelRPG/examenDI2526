@@ -1,15 +1,34 @@
-import { StatusBar } from "expo-status-bar";
+
+import {React, useEffect} from 'react';
 import { StyleSheet, Text, View, Image } from "react-native";
 import { getFitxaEquip, getObjEquip } from "../../utils/funcionsEquips";
+import * as ScreenOrientation from 'expo-screen-orientation';
 
 const InfoEquip = ({ nom }) => {
+
+  useEffect(() => {
+    const unlockScreenOerientation = async () => {
+      await ScreenOrientation.unlockAsync()
+    }
+    unlockScreenOerientation()
+  }, []);
+
+  const estaEnOrientacioApaisada=()=>{
+    if ( ScreenOrientation.Orientation===ScreenOrientation.Orientation.LANDSCAPE_RIGHT ||
+    ScreenOrientation.Orientation===ScreenOrientation.Orientation.LANDSCAPE_LEFT) 
+     return true;
+    else
+      return false;
+  }
+
   //Obtenim la fitxa de l'equip
   const objecte = getObjEquip(nom);
   const fitxaEquip = getFitxaEquip(objecte);
+  let orientacio = (estaEnOrientacioApaisada?'column':'row');
 
   return (
     <View style={styles.container}>
-      <View style={{flex:2}}>
+      <View style={{flex:2, flexDirection:orientacio}}>
         <Image
           style={styles.escutEquip}
           resizeMode="contain"
@@ -43,6 +62,7 @@ const styles = StyleSheet.create({
   escutEquip: {
     flex: 1,
     aspectRatio: 1,
+    margin:'1%',
   },
   nomEquip: {
     textAlign: "center",

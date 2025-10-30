@@ -1,31 +1,86 @@
-import {React, useEffect} from 'react';
+import { React, useEffect, useState } from "react";
 import { StatusBar } from "expo-status-bar";
-import { StyleSheet, Text, View } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  KeyboardAvoidingView,
+  Platform,
+} from "react-native";
+import { Searchbar } from "react-native-paper";
 import InfoPartit from "./components/infoPartit/infoPartit";
-import * as ScreenOrientation from 'expo-screen-orientation';
+import * as ScreenOrientation from "expo-screen-orientation";
 
 const App = () => {
+  
+  const unaPossibleLlista = [
+    { local: "Valencia", visitant: "Barcelona", hora: "20:30", estadi: null },
+    { local: "Levante", visitant: "Villarreal", hora: "20:30", estadi: null },
+    {
+      local: "Elche",
+      visitant: "Girona",
+      hora: "20:30",
+      estadi: "Estadi Municipal Toni Puchades, (Sueca)",
+    },
+  ];
+
+  const [llistatPartits, actualitzaLlistaPartits] = useState(unaPossibleLlista);
+  const [cercaPartit, setCercaPartit] = useState("");
 
   useEffect(() => {
     const unlockScreenOerientation = async () => {
-      await ScreenOrientation.unlockAsync()
+      await ScreenOrientation.unlockAsync();
+    };
+    unlockScreenOerientation();
+  }, []);
+
+  useEffect(() => {
+    cercaElPartitDunEquip(cercaPartit);
+  }, [cercaPartit]);
+
+  const cercaElPartitDunEquip = (lletresDunEquip)=>{
+  if(lletresDunEquip==='') actualitzaLlistaPartits(unaPossibleLlista);
+  else{
+      const cerca = unaPossibleLlista.filter(
+        (unPartit) =>
+          unPartit.local.toLowerCase().includes(lletresDunEquip.toLowerCase()) ||
+          unPartit.visitant.toLowerCase().includes(lletresDunEquip.toLowerCase())
+      );
+      actualitzaLlistaPartits(cerca);
+      
     }
-    unlockScreenOerientation()
-  }, [])
-
-
+  }
   return (
     <View style={styles.container}>
-      <Text style={styles.titol}>Llistat de partits:</Text>
-      <StatusBar style="auto" />
-      <View style={{flex:0.25}}>
-        <InfoPartit local="Valencia" visitant="Villarreal" hora="20:30" estadi={null}/>
+      <View style={{ flex: 0.3, margin:'1%' }}>
+        <Searchbar
+          placeholder="Cercar un partit ..."
+          onChangeText={setCercaPartit}
+          onClearIconPress={()=>actualitzaLlistaPartits(unaPossibleLlista)}
+          value={cercaPartit}
+          mode="bar"
+          style={{backgroundColor:"#d8fb59ff"}}
+        />
       </View>
-      <View style={{flex:0.25}}>
-        <InfoPartit local="Levante" visitant="Barcelona" hora="20:30" estadi={null}/>
-      </View>
-      <View style={{flex:0.25}}>
-        <InfoPartit local="Girona" visitant="Elche" hora="20:30" estadi={null}/>
+      <View style={{ flex: 4 }}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          style={{ flex: 1 }}
+        >
+          <Text style={styles.titol}>Llistat de partits:</Text>
+          {llistatPartits.map((unPartit, index) => {
+            return (
+              <View style={{ flex: 1 }} key={unPartit.local + index}>
+                <InfoPartit
+                  local={unPartit.local}
+                  visitant={unPartit.visitant}
+                  hora={unPartit.hora}
+                  estadi={unPartit.estadi}
+                />
+              </View>
+            );
+          })}
+        </KeyboardAvoidingView>
       </View>
     </View>
   );
@@ -34,14 +89,13 @@ const App = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    marginTop:20,
+    marginTop: 20,
     backgroundColor: "#fff",
   },
   titol: {
     fontSize: 25,
     fontWeight: "bold",
-    textAlign:'center',
-
-  }
+    textAlign: "center",
+  },
 });
 export default App;

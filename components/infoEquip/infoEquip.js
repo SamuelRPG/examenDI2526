@@ -58,6 +58,8 @@ const styles = StyleSheet.create({
     borderColor: "black",
     borderWidth: 1,
     borderRadius: 5,
+    minHeight:'10%',
+    minWidth:'10%'
   },
   escutEquip: {
     flex: 1,

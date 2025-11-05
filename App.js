@@ -14,8 +14,8 @@ import * as ScreenOrientation from "expo-screen-orientation";
 const App = () => {
   
   const unaPossibleLlista = [
-    { local: "Valencia", visitant: "Barcelona", hora: "20:30", estadi: null },
-    { local: "Levante", visitant: "Villarreal", hora: "20:30", estadi: null },
+    { local: "Valencia", visitant: "Barcelona", hora: "20:30" },
+    { local: "Levante", visitant: "Villarreal", hora: "20:30" },
     {
       local: "Elche",
       visitant: "Girona",
@@ -70,7 +70,7 @@ const App = () => {
           <Text style={styles.titol}>Llistat de partits:</Text>
           {llistatPartits.map((unPartit, index) => {
             return (
-              <View style={{ flex: 1 }} key={unPartit.local + index}>
+              <View style={styles.targetaPartit} key={unPartit.local + index}>
                 <InfoPartit
                   local={unPartit.local}
                   visitant={unPartit.visitant}
@@ -97,5 +97,9 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     textAlign: "center",
   },
+    targetaPartit: {
+    flex:0.25,
+    minHeight:200,
+  }
 });
 export default App;

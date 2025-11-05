@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { getFitxaEquip, getObjEquip } from "../../utils/funcionsEquips";
 import InfoEquip from "../infoEquip/infoEquip";
 
-const InfoPartit = ({ local, visitant, hora, estadi }) => {
+const InfoPartit = ({ local, visitant, hora, estadi=null }) => {
   //Obtenim la fitxa de l'equip
   const objecte = getObjEquip(local);
   const equipLocal = getFitxaEquip(objecte);

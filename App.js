@@ -49,7 +49,6 @@ const App = () => {
             .toLowerCase()
             .includes(lletresDunEquip.toLowerCase())
       );
-      console.log(cerca);
       actualitzaLlistaPartits(cerca);
     }
   };

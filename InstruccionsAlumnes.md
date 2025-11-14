@@ -25,3 +25,12 @@ Fins ara hem fet:
 2. Hem creat un component **InfoEquip**, que rep un atribut anomenat *nom*, que conté el nom d'un Equip, i a partir d'ahí, fent ús de les funcions anteriors, mostrem l'escut, el nom de l'equip i l'any de fundació.
 3. Hem creat un component anomenat **InfoPartit**, que conté 4 propietats, *local*, *visitant*, *hora* (del partit), *estadi* (on es jugarà el partit)
 ### 3a Sessió ###
+1. Modificar els components per a mostrar, l'*àrbitre* i la *capacitat* de l'estadi. Mostreu-ho de la millor manera que pugueu.
+2. Permeteu que el component **InfoPartit** tinga opcional els atributs *estadi* i *capacitat*, de manera que si no els passem, agafe automàticament l'estadi de l'equip local i la capacitat de l'estadi de l'equip local.
+### 4a Sessió ###
+1. Afegiu un component que permeta cercar equips, i faça que es mostre el/ls partits que juguen equips amb el critèri de cerca.
+L'usuari a de poder escriure lletres en minuscula/Majuscula, però no s'han de tindre en compte a l'hora de cercar.
+EXEMPLE: Si l'usuari cerca '**el**', mostrarà els partits on jugue el Barc**el**ona i els partits on jugue el **El**che.
+2. Modifiqueu el codi per si la cerca no troba cap resultat, que mostre una imatge (indicada pel professor) i el missatge "No he trobat cap partit amb els equips que contenen xxxx" on XXXX és el criteri de cerca introduït per l'usuari.
+3. Customitzeu el component Searchbar per a que siga del color de la targeta *InfoPartit*.
+Feu que el text d'entrada siga de color verd, amb un tamany de lletra de 25 (Apte per al sr. professor).

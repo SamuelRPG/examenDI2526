@@ -2,10 +2,32 @@ import { StyleSheet, Text, View } from "react-native";
 import { getFitxaEquip, getObjEquip } from "../../utils/funcionsEquips";
 import InfoEquip from "../infoEquip/infoEquip";
 
+/**
+ * Mostra la informació d'un partit en forma de targeta.
+ * Un partit consta de dos equips (local i visitant), l'hora a la que es jugarà el partit,
+ * l'estadi on es jugarà el partit. Si no es posa estadi, es mostrarà l'estadi de
+ * l'equip local.
+ *
+ * @component
+ *
+ * @param {Object} props - Propietats del component.
+ * @param {string} props.local - Nom de l'equip local (qui juga 'en casa').
+ * @param {string} props.visitant - Nom de l'equip visitant.
+ * @param {string} props.hora - Hora del partit.
+ * @param {string} [props.estadi] - prop opcional. Si s'omet es mostra l'estadi de l'equip local
+ * @example
+ * <InfoPartit
+ *   local="Valencia"
+ *   visitant="Barcelona"
+ *   hora="20:30"
+ *   estadi="Estadi Municipal Toni Puchades (Sueca)"
+ * />
+ */
 const InfoPartit = ({ local, visitant, hora, estadi=null }) => {
-  //Obtenim la fitxa de l'equip
+  //Obtenim la fitxa dels equips (local i visitant)
   const objecte = getObjEquip(local);
   const equipLocal = getFitxaEquip(objecte);
+
   const objecte2 = getObjEquip(visitant);
   const equipVisitant = getFitxaEquip(objecte2);
 

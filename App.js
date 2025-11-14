@@ -1,16 +1,19 @@
-import { React, useEffect, useState } from "react";
-import { StatusBar } from "expo-status-bar";
-import {
-  StyleSheet,
-  Text,
-  View,
-  KeyboardAvoidingView,
-  Platform,
-  Image,
-} from "react-native";
+import { React, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Searchbar } from "react-native-paper";
 import InfoPartit from "./components/infoPartit/infoPartit";
-import * as ScreenOrientation from "expo-screen-orientation";
+import CercaNoTrobada from "./components/cercaNoTrobada/cercaNoTrobada";
+
+
+/**
+ * Punt d'entrada principal de l'aplicació React Native.
+ *
+ * @module App
+ * @description
+ * Inicialitza la llista de partits a mostrar, i permet realitzar una cerca de partits 
+ * mostrant els resultats autimàticamen.
+ * Aquest component encapsula l'estructura general i registra la UI.
+ */
 
 const App = () => {
   const unaPossibleLlista = [
@@ -25,23 +28,14 @@ const App = () => {
   ];
 
   const [llistatPartits, actualitzaLlistaPartits] = useState(unaPossibleLlista);
-  const [cercaPartit, setCercaPartit] = useState("");
-/*
-  useEffect(() => {
-    const unlockScreenOrientation = async () => {
-      await ScreenOrientation.unlockAsync();
-    };
-    unlockScreenOrientation();
-  }, []);
+  const [criteriDeCerca, setCriteriDeCerca] = useState("");
 
-  useEffect(() => {
-    cercaElPartitDunEquip(cercaPartit);
-  }, [cercaPartit]);
-*/
-  const desaCercaIFiltra=(unTextDeCerca)=>{
-    setCercaPartit(unTextDeCerca);
+  //aquesta funció desa (guarda) el criteri de cerca i filtra si hi ha
+  // algun partit amb equips que complpisquen el criteri de cerca
+  const desaCercaIFiltra = (unTextDeCerca) => {
+    setCriteriDeCerca(unTextDeCerca);
     cercaElPartitDunEquip(unTextDeCerca);
-  }
+  };
 
   const cercaElPartitDunEquip = (lletresDunEquip) => {
     if (lletresDunEquip === "") actualitzaLlistaPartits(unaPossibleLlista);
@@ -55,6 +49,7 @@ const App = () => {
             .toLowerCase()
             .includes(lletresDunEquip.toLowerCase())
       );
+      console.log(cerca);
       actualitzaLlistaPartits(cerca);
     }
   };
@@ -65,29 +60,20 @@ const App = () => {
           placeholder="Cercar un partit ..."
           onChangeText={desaCercaIFiltra}
           onClearIconPress={() => actualitzaLlistaPartits(unaPossibleLlista)}
-          value={cercaPartit}
+          value={criteriDeCerca}
           mode="bar"
           style={{ backgroundColor: "#d8fb59ff" }}
-          inputStyle={{color:'green',fontSize:25}}
+          inputStyle={{ color: "green", fontSize: 25 }}
         />
       </View>
       <View style={{ flex: 4 }}>
-        <KeyboardAvoidingView
-          behavior={Platform.OS === "ios" ? "padding" : "height"}
-          style={{ flex: 1 }}
-        >
+        <View style={{ flex: 1 }}>
           <Text style={styles.titol}>Llistat de partits:</Text>
           {llistatPartits.length === 0 ? (
-            <View style={{justifyContent:'center', alignItems:'center'}}>
-              <Text> No he trobat cap partit amb equips que continguen: </Text>
-              <Text style={{ color: "blue", fontWeight: "bold" }}>
-                {cercaPartit}
-              </Text>
-              <Image
-                style={{ width: 200, height: 200, resizeMode:"contain" }}
-                source={require("./assets/images/robot.jpg")}
-              />
-            </View>
+            <CercaNoTrobada
+              missatgeError="No he trobat cap partit amb equips que continguen:"
+              textACercar={criteriDeCerca}
+            />
           ) : (
             llistatPartits.map((unPartit, index) => {
               return (
@@ -102,7 +88,7 @@ const App = () => {
               );
             })
           )}
-        </KeyboardAvoidingView>
+        </View>
       </View>
     </View>
   );

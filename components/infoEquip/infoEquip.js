@@ -2,33 +2,30 @@
 import {React, useEffect} from 'react';
 import { StyleSheet, Text, View, Image } from "react-native";
 import { getFitxaEquip, getObjEquip } from "../../utils/funcionsEquips";
-import * as ScreenOrientation from 'expo-screen-orientation';
+
+/**
+ * Mostra la informació d'un equip en forma de targeta. La informació 
+ * es mostra verticalment, una baix de l'altra.
+ * Consta de la imatge de l'escut de l'equip de futbol, el nom de l'equip i l'any de fundació. 
+ *
+ * @component
+ *
+ * @param {Object} props - Propietats del component.
+ * @param {string} props.nom - Nom de l'equip del qual volem mostrar la informació .
+ * 
+ * @example
+ * <InfoEquip nom="Valencia" />
+ */
 
 const InfoEquip = ({ nom }) => {
-
-  useEffect(() => {
-    const unlockScreenOerientation = async () => {
-      await ScreenOrientation.unlockAsync()
-    }
-    unlockScreenOerientation()
-  }, []);
-
-  const estaEnOrientacioApaisada=()=>{
-    if ( ScreenOrientation.Orientation===ScreenOrientation.Orientation.LANDSCAPE_RIGHT ||
-    ScreenOrientation.Orientation===ScreenOrientation.Orientation.LANDSCAPE_LEFT) 
-     return true;
-    else
-      return false;
-  }
 
   //Obtenim la fitxa de l'equip
   const objecte = getObjEquip(nom);
   const fitxaEquip = getFitxaEquip(objecte);
-  let orientacio = (estaEnOrientacioApaisada?'column':'row');
-
+  
   return (
     <View style={styles.container}>
-      <View style={{flex:2, flexDirection:orientacio}}>
+      <View style={{flex:2, flexDirection:'column'}}>
         <Image
           style={styles.escutEquip}
           resizeMode="contain"

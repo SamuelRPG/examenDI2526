@@ -12,7 +12,8 @@ import { getFitxaEquip, getObjEquip } from "../../utils/funcionsEquips";
  *
  * @param {Object} props - Propietats del component.
  * @param {string} props.nom - Nom de l'equip del qual volem mostrar la informació .
- * 
+ * @requires module:utils/funcionsEquips.getFitxaEquip
+ * @requires module:utils/funcionsEquips.getObjEquip
  * @example
  * <InfoEquip nom="Valencia" />
  */

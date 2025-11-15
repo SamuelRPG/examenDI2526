@@ -16,6 +16,7 @@ import CercaNoTrobada from "./components/cercaNoTrobada/cercaNoTrobada";
  */
 
 const App = () => {
+  //Llistat de partits a jugar
   const unaPossibleLlista = [
     { local: "Valencia", visitant: "Barcelona", hora: "20:30" },
     { local: "Levante", visitant: "Villarreal", hora: "20:30" },
@@ -37,6 +38,8 @@ const App = () => {
     cercaElPartitDunEquip(unTextDeCerca);
   };
 
+  // a partir d'un criteri de cerca, busca si hi ha algun partit on s'enfronten
+  // equips que tinguen un nom que compleix el criteri de cerca.
   const cercaElPartitDunEquip = (lletresDunEquip) => {
     if (lletresDunEquip === "") actualitzaLlistaPartits(unaPossibleLlista);
     else {

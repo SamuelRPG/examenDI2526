@@ -15,6 +15,9 @@ import InfoEquip from "../infoEquip/infoEquip";
  * @param {string} props.visitant - Nom de l'equip visitant.
  * @param {string} props.hora - Hora del partit.
  * @param {string} [props.estadi] - prop opcional. Si s'omet es mostra l'estadi de l'equip local
+ * @requires module:components/infoEquip.InfoEquip
+ * @requires module:utils/funcionsEquips.getFitxaEquip
+ * @requires module:utils/funcionsEquips.getObjEquip
  * @example
  * <InfoPartit
  *   local="Valencia"

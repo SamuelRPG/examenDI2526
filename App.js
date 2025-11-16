@@ -1,6 +1,6 @@
 import { React, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { Searchbar } from "react-native-paper";
+import { Searchbar, Provider } from "react-native-paper";
 import InfoPartit from "./components/infoPartit/infoPartit";
 import CercaNoTrobada from "./components/cercaNoTrobada/cercaNoTrobada";
 
@@ -56,6 +56,7 @@ const App = () => {
     }
   };
   return (
+    <Provider>
     <View style={styles.container}>
       <View style={{ flex: 0.3, margin: "1%" }}>
         <Searchbar
@@ -93,6 +94,7 @@ const App = () => {
         </View>
       </View>
     </View>
+    </Provider>
   );
 };
 
